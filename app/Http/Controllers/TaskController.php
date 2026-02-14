@@ -4,10 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use App\Models\Task;
+use App\Services\TaskAssignmentService;
 use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
+    public function __construct(private readonly TaskAssignmentService $assignmentService)
+    {
+    }
+
     public function index(int $project_id)
     {
         $project = Project::find($project_id);
@@ -18,6 +23,8 @@ class TaskController extends Controller
 
         $tasks = Task::with('assignee')
             ->where('project_id', $project_id)
+            ->filterByStatus(request()->query('status'))
+            ->searchByTitle(request()->query('search'))
             ->latest()
             ->get();
 
@@ -50,6 +57,8 @@ class TaskController extends Controller
             'due_date' => ['nullable', 'date'],
             'assigned_to' => ['required', 'exists:users,id'],
         ]);
+
+        $this->assignmentService->validateAssignee($validated['assigned_to']);
 
         $task = Task::create([
             'title' => $validated['title'],
@@ -92,6 +101,10 @@ class TaskController extends Controller
                 'description' => ['nullable', 'string'],
                 'status' => ['sometimes', 'in:pending,in-progress,done'],
             ]);
+        }
+
+        if (array_key_exists('assigned_to', $validated)) {
+            $this->assignmentService->validateAssignee($validated['assigned_to']);
         }
 
         $task->update($validated);

@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\CommonQueryScopes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Task extends Model
 {
-    use HasFactory;
+    use CommonQueryScopes, HasFactory;
 
     protected $fillable = [
         'title',
