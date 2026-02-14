@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use App\Models\Task;
+use App\Notifications\TaskAssignedNotification;
 use App\Services\TaskAssignmentService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
 
 class TaskController extends Controller
 {
@@ -69,6 +71,8 @@ class TaskController extends Controller
             'assigned_to' => $validated['assigned_to'],
         ]);
 
+        Notification::send($task->assignee, new TaskAssignedNotification($task));
+
         return $this->successResponse($task, 'Task created.', 201);
     }
 
@@ -105,9 +109,14 @@ class TaskController extends Controller
 
         if (array_key_exists('assigned_to', $validated)) {
             $this->assignmentService->validateAssignee($validated['assigned_to']);
+            $task->assigned_to = $validated['assigned_to'];
         }
-
         $task->update($validated);
+
+        if (array_key_exists('assigned_to', $validated)) {
+            $task->refresh();
+            Notification::send($task->assignee, new TaskAssignedNotification($task));
+        }
 
         return $this->successResponse($task, 'Task updated.');
     }

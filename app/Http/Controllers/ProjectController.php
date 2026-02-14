@@ -4,12 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class ProjectController extends Controller
 {
     public function index()
     {
-        $projects = Project::with('creator')->latest()->get();
+        $projects = Cache::remember('projects.index', 300, function () {
+            return Project::with('creator')->latest()->get();
+        });
 
         return $this->successResponse($projects, 'Projects retrieved.');
     }
@@ -42,6 +45,8 @@ class ProjectController extends Controller
             'created_by' => $request->user()->id,
         ]);
 
+        Cache::forget('projects.index');
+
         return $this->successResponse($project, 'Project created.', 201);
     }
 
@@ -62,6 +67,8 @@ class ProjectController extends Controller
 
         $project->update($validated);
 
+        Cache::forget('projects.index');
+
         return $this->successResponse($project, 'Project updated.');
     }
 
@@ -74,6 +81,8 @@ class ProjectController extends Controller
         }
 
         $project->delete();
+
+        Cache::forget('projects.index');
 
         return $this->successResponse(null, 'Project deleted.');
     }
