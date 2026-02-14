@@ -1,6 +1,7 @@
 {
   "info": {
     "name": "AutomatedPros Project Management API",
+    "description": "Project Management System API with RBAC - Updated Feb 14, 2026 with Test Tokens",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -9,8 +10,34 @@
       "value": "http://127.0.0.1:8000"
     },
     {
+      "key": "token_admin",
+      "value": "1|wUFbRmT6j13xlgQrzawEwzXVSxhOv3ZOYZ8AhLLp159f7d22",
+      "type": "string"
+    },
+    {
+      "key": "token_manager",
+      "value": "2|YtYDH5XpkuAvzVu18lMX6c0mlJ0dIAzKfMFT7V8u7be88664",
+      "type": "string"
+    },
+    {
+      "key": "token_user",
+      "value": "3|l1KTNwY4yhntw0SuM72n3glDNi8dvrs4JtqAgrdl3773fcd3",
+      "type": "string"
+    },
+    {
       "key": "token",
-      "value": ""
+      "value": "{{token_admin}}",
+      "type": "string"
+    },
+    {
+      "key": "project_id",
+      "value": "7",
+      "type": "string"
+    },
+    {
+      "key": "task_id",
+      "value": "1",
+      "type": "string"
     }
   ],
   "auth": {
@@ -37,7 +64,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test.user@example.com\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\",\n  \"phone\": \"123-456-7890\"\n}"
+              "raw": "{\n  \"name\": \"New Test User\",\n  \"email\": \"newuser@test.com\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\",\n  \"phone\": \"+381641234567\"\n}"
             },
             "url": {
               "raw": "{{base_url}}/api/register",
@@ -56,7 +83,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"test.user@example.com\",\n  \"password\": \"password123\"\n}"
+              "raw": "{\n  \"email\": \"admin@test.com\",\n  \"password\": \"password123\"\n}"
             },
             "url": {
               "raw": "{{base_url}}/api/login",
@@ -123,7 +150,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Project Alpha\",\n  \"description\": \"Test project\",\n  \"start_date\": \"2026-02-01\",\n  \"end_date\": \"2026-03-01\"\n}"
+              "raw": "{\n  \"title\": \"Test Project\",\n  \"description\": \"Project description\",\n  \"start_date\": \"2026-02-14\",\n  \"end_date\": \"2026-03-14\"\n}"
             },
             "url": {
               "raw": "{{base_url}}/api/projects",
@@ -141,7 +168,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Project Alpha Updated\"\n}"
+              "raw": "{\n  \"title\": \"Updated Title\",\n  \"description\": \"Updated description\"\n}"
             },
             "url": {
               "raw": "{{base_url}}/api/projects/{{project_id}}",
@@ -201,7 +228,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Task One\",\n  \"description\": \"First task\",\n  \"status\": \"pending\",\n  \"due_date\": \"2026-03-10\",\n  \"assigned_to\": 1\n}"
+              "raw": "{\n  \"title\": \"Task One\",\n  \"description\": \"First task\",\n  \"status\": \"pending\",\n  \"due_date\": \"2026-03-10\",\n  \"assigned_to\": 2\n}"
             },
             "url": {
               "raw": "{{base_url}}/api/projects/{{project_id}}/tasks",
